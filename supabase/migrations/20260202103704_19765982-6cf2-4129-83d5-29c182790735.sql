@@ -1,0 +1,17 @@
+-- Add unique constraint for user_books (user_id, book_id) for upsert
+ALTER TABLE public.user_books 
+ADD CONSTRAINT user_books_user_book_unique UNIQUE (user_id, book_id);
+
+-- Insert sample books for the library
+INSERT INTO public.books (title, author, description, genre, chapters, cover_url, is_published, likes_count, views_count)
+VALUES 
+  ('The Midnight Library', 'Matt Haig', 'Between life and death there is a library, and within that library, the shelves go on forever. Every book provides a chance to try another life you could have lived.', 'Fiction', 24, 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop', true, 12500, 45000),
+  ('Project Hail Mary', 'Andy Weir', 'A lone astronaut must save the earth from disaster in this incredible new science-based thriller from the author of The Martian.', 'Sci-Fi', 32, 'https://images.unsplash.com/photo-1614544048536-0d28caf77f41?w=400&h=600&fit=crop', true, 18200, 62000),
+  ('The House in the Cerulean Sea', 'TJ Klune', 'A magical story about creating your own family and finding your place in the world. Linus Baker leads a quiet life as a caseworker at the Department in Charge of Magical Youth.', 'Fantasy', 18, 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&h=600&fit=crop', true, 9800, 28000),
+  ('Atomic Habits', 'James Clear', 'Transform your life with tiny changes that deliver remarkable results. Learn how small habits compound into extraordinary outcomes.', 'Self-Help', 20, 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=400&h=600&fit=crop', true, 25000, 120000),
+  ('The Song of Achilles', 'Madeline Miller', 'A tale of gods, kings, immortal fame, and the human heart. The story of Achilles and Patroclus retold from their youth.', 'Historical', 28, 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=600&fit=crop', true, 15600, 48000),
+  ('The Silent Patient', 'Alex Michaelides', 'A woman''s act of violence against her husband—and the therapist obsessed with uncovering why she shot him.', 'Thriller', 22, 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop', true, 14200, 52000),
+  ('Where the Crawdads Sing', 'Delia Owens', 'A murder mystery, a coming-of-age narrative, and a celebration of nature. For years, rumors of the "Marsh Girl" have haunted Barkley Cove.', 'Mystery', 26, 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop', true, 22000, 85000),
+  ('Educated', 'Tara Westover', 'A memoir about the transformative power of education. Born to survivalists in the mountains of Idaho, she was raised without school or medical care.', 'Memoir', 30, 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop', true, 19500, 73000),
+  ('The Alchemist', 'Paulo Coelho', 'A magical story about following your dreams and listening to your heart. Santiago, an Andalusian shepherd boy, travels from Spain to the Egyptian desert in search of treasure.', 'Fiction', 16, 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop', true, 32000, 150000),
+  ('The Name of the Wind', 'Patrick Rothfuss', 'The tale of Kvothe, the magically gifted young man who grows to be the most notorious wizard his world has ever seen.', 'Fantasy', 42, 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=400&h=600&fit=crop', true, 28000, 95000);
